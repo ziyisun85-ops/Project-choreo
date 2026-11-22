@@ -3,350 +3,151 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <meta name="title" content="CHOREO: Every Humanoid Skill as a Trajectory">
-  <meta name="description" content="CHOREO is a training-free framework for composing heterogeneous humanoid skills through a unified executable trajectory representation.">
-  <meta name="keywords" content="CHOREO, humanoid robotics, skill composition, robot learning, motion trajectory, Unitree G1">
+  <title>CHOREO: From Single Skill to Continuous Humanoid Execution</title>
+  <meta name="description" content="CHOREO composes heterogeneous humanoid skills without retraining: evidence-guided tracker assignment, transitions from the measured state, and zero-shot deployment on Unitree G1.">
   <meta name="author" content="Ziyi Sun, Jingwen Chen, Yuxi Wang, Xiuze Xia, Long Cheng, Zhaoxiang Zhang, Junyu Dong">
-  <meta name="robots" content="index, follow">
-  <meta name="language" content="English">
-
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Ocean University of China">
-  <meta property="og:title" content="CHOREO: Every Humanoid Skill as a Trajectory">
-  <meta property="og:description" content="Training-free composition of heterogeneous humanoid skills on Unitree G1.">
-  <meta property="og:url" content="https://ziyisun85-ops.github.io/Project-choreo/">
-  <meta property="og:image" content="https://ziyisun85-ops.github.io/Project-choreo/teaser_01.png">
-  <meta property="og:image:width" content="7533">
-  <meta property="og:image:height" content="4072">
-  <meta property="og:image:alt" content="Overview of the CHOREO framework">
-  <meta property="article:published_time" content="2026-01-01T00:00:00.000Z">
-  <meta property="article:author" content="Ziyi Sun">
-  <meta property="article:section" content="Research">
-  <meta property="article:tag" content="Humanoid Robotics">
-  <meta property="article:tag" content="Skill Composition">
-
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CHOREO: Every Humanoid Skill as a Trajectory">
-  <meta name="twitter:description" content="Training-free composition of heterogeneous humanoid skills on Unitree G1.">
-  <meta name="twitter:image" content="https://ziyisun85-ops.github.io/Project-choreo/teaser_01.png">
-
-  <meta name="citation_title" content="CHOREO: Every Humanoid Skill as a Trajectory">
-  <meta name="citation_author" content="Sun, Ziyi">
-  <meta name="citation_author" content="Chen, Jingwen">
-  <meta name="citation_author" content="Wang, Yuxi">
-  <meta name="citation_author" content="Xia, Xiuze">
-  <meta name="citation_author" content="Cheng, Long">
-  <meta name="citation_author" content="Zhang, Zhaoxiang">
-  <meta name="citation_author" content="Dong, Junyu">
-  <meta name="citation_publication_date" content="2026">
-  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2609.22274">
-
   <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CHOREO: From Single Skill to Continuous Humanoid Execution">
+  <meta property="og:description" content="3,102 skills. Eight frozen trackers. Continuous humanoid execution without retraining.">
+  <meta property="og:url" content="https://ziyisun85-ops.github.io/Project-choreo/">
+  <meta property="og:image" content="https://ziyisun85-ops.github.io/Project-choreo/static/videos/supplement-poster.jpg">
+  <meta property="og:image:alt" content="CHOREO deployed on a physical Unitree G1">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CHOREO: From Single Skill to Continuous Humanoid Execution">
+  <meta name="twitter:image" content="https://ziyisun85-ops.github.io/Project-choreo/static/videos/supplement-poster.jpg">
   <link rel="canonical" href="https://ziyisun85-ops.github.io/Project-choreo/">
-  <title>CHOREO: Every Humanoid Skill as a Trajectory | Academic Research</title>
-
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%232563eb%22/><text x=%2232%22 y=%2243%22 text-anchor=%22middle%22 font-size=%2236%22 fill=%22white%22>C</text></svg>">
-  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%232563eb'/&gt;&lt;text x='32' y='44' text-anchor='middle' font-size='40' fill='white'&gt;C&lt;/text&gt;&lt;/svg&gt;">
+  <script>document.documentElement.classList.add('js');</script><!-- before first paint, so JS-only states never flash -->
   <link rel="stylesheet" href="static/css/index.css">
-  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-  </noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.min.js"></script>
-  <script defer src="static/js/bulma-slider.min.js"></script>
   <script defer src="static/js/index.js"></script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "CHOREO: Every Humanoid Skill as a Trajectory",
-    "description": "A training-free framework for composing heterogeneous humanoid skills through a unified executable trajectory representation.",
-    "author": [
-      {"@type": "Person", "name": "Ziyi Sun"},
-      {"@type": "Person", "name": "Jingwen Chen"},
-      {"@type": "Person", "name": "Yuxi Wang"},
-      {"@type": "Person", "name": "Xiuze Xia"},
-      {"@type": "Person", "name": "Long Cheng"},
-      {"@type": "Person", "name": "Zhaoxiang Zhang"},
-      {"@type": "Person", "name": "Junyu Dong"}
-    ],
-    "datePublished": "2026-01-01",
-    "url": "https://ziyisun85-ops.github.io/Project-choreo/",
-    "sameAs": "https://arxiv.org/abs/2609.22274",
-    "image": "https://ziyisun85-ops.github.io/Project-choreo/teaser_01.png",
-    "keywords": ["Humanoid Robotics", "Skill Composition", "Robot Learning", "Motion Trajectory"],
-    "isAccessibleForFree": true
-  }
-  </script>
 </head>
 <body>
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
-
-  <main id="main-content">
-    <section class="hero">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered">
-            <div class="column has-text-centered">
-              <h1 class="title is-1 publication-title">CHOREO: Every Humanoid Skill as a Trajectory</h1>
-
-              <div class="is-size-5 publication-authors">
-                <span class="author-block"><a href="https://ziyisun85-ops.github.io/" target="_blank">Ziyi Sun</a><sup>1,*</sup>,</span>
-                <span class="author-block"><a href="mailto:cjw6894@stu.ouc.edu.cn">Jingwen Chen</a><sup>2,*</sup>,</span>
-                <span class="author-block"><a href="mailto:yuxi.wang@ouc.edu.cn">Yuxi Wang</a><sup>2,†,‡</sup>,</span>
-                <span class="author-block"><a href="mailto:xiaxiuze@ouc.edu.cn">Xiuze Xia</a><sup>2,†</sup>,</span>
-                <span class="author-block"><a href="mailto:chenglong@ucas.ac.cn">Long Cheng</a><sup>3,4</sup>,</span>
-                <span class="author-block"><a href="mailto:zhaoxiang.zhang@ia.ac.cn">Zhaoxiang Zhang</a><sup>3,4</sup>,</span>
-                <span class="author-block"><a href="mailto:dongjunyu@ouc.edu.cn">Junyu Dong</a><sup>2</sup></span>
-              </div>
-
-              <div class="is-size-5 publication-authors">
-                <span class="author-block">
-                  <sup>1</sup>College of Engineering, Ocean University of China<br>
-                  <sup>2</sup>Faculty of Information Science and Engineering, Ocean University of China<br>
-                  <sup>3</sup>University of Chinese Academy of Sciences &nbsp; <sup>4</sup>Institute of Automation, Chinese Academy of Sciences
-                </span>
-                <span class="eql-cntrb"><small><br><sup>*</sup>Equal contribution. <sup>†</sup>Corresponding authors. <sup>‡</sup>Project leader.</small></span>
-              </div>
-
-              <div class="column has-text-centered">
-                <div class="publication-links">
-                  <span class="link-block">
-                    <a href="paper.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
-                    </a>
-                  </span>
-                  <span class="link-block">
-                    <a href="https://arxiv.org/pdf/2609.22274" target="_blank" rel="noopener noreferrer" class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon"><i class="fas fa-book-open"></i></span><span>arXiv</span>
-                    </a>
-                  </span>
-                  <span class="link-block">
-                    <a href="https://github.com/ziyisun85-ops/Project-choreo" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
-                    </a>
-                  </span>
-                  <span class="link-block">
-                    <a href="#video" class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon"><i class="fas fa-video"></i></span><span>Video</span>
-                    </a>
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="hero teaser">
-      <div class="container is-max-desktop">
-        <div class="hero-body">
-          <p><img src="teaser_01.png" alt="CHOREO framework and long-horizon humanoid skill compositions" class="blend-img-background center-image" width="7533" height="4072" loading="lazy"></p>
-          <br>
-          <p>
-            CHOREO converts heterogeneous skill sources—including motion datasets, reinforcement learning policies, and generative models—into unified <em>SkillMotion</em> assets. Given a user instruction, an LLM planner selects and sequences these assets, while the CHOREO runtime executes them as long-horizon skill compositions on the Unitree G1.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section hero is-light">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-four-fifths">
-            <h2 class="title is-3">Abstract</h2>
-            <div class="content has-text-justified">
-              <p>
-                Recent advances in humanoid robotics have produced diverse skills through reinforcement learning, motion imitation, and generative modeling. Yet these capabilities remain siloed because they are built around incompatible representations, interfaces, and controllers. We present CHOREO, a framework for training-free composition of heterogeneous humanoid skills. Our key observation is that, regardless of how a skill is learned, it can ultimately be expressed as an executable motion trajectory. CHOREO converts each capability into SkillMotion, a unified representation that combines motion states, contacts, semantics, and boundary conditions. Skills are composed through direct continuation, cubic Hermite blending, or validated bridge motions, without retraining source models or updating models at test time. On Unitree G1 in MuJoCo, CHOREO organizes 2,950 admitted SkillMotion assets derived from heterogeneous sources and achieves 95.4% sequence success across 130 multi-action tasks, including 93.8% success on eight-action sequences.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section hero is-small" id="video">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column is-full content">
-            <h2 class="title is-3">Long-Horizon Skill Composition</h2>
-            <video controls muted loop playsinline preload="metadata" poster="teaser_01.png" class="project-video">
-              <source src="video.mp4" type="video/mp4">
-              Your browser does not support embedded video.
-            </video>
-            <p>CHOREO composes skills from heterogeneous sources into continuous, long-horizon behaviors without retraining the original models or low-level policies.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section hero is-small is-light" id="single-skill-demos">
-      <div class="container is-max-desktop">
-        <div class="skill-demo-heading">
-          <div class="content">
-            <h2 class="title is-3">Single-Skill Demos</h2>
-            <p>Individual SkillMotion trajectories from the CHOREO library, rendered on the Unitree G1 in MuJoCo.</p>
-          </div>
-          <div class="skill-demo-controls" aria-label="Single-skill demo navigation">
-            <button type="button" data-skill-scroll="-1" aria-controls="skill-demo-track" aria-label="Previous demos">&#8592;</button>
-            <button type="button" data-skill-scroll="1" aria-controls="skill-demo-track" aria-label="Next demos">&#8594;</button>
-          </div>
-        </div>
-        <div class="skill-demo-track" id="skill-demo-track" tabindex="0">
-          <article class="skill-demo-card">
-            <video controls muted loop playsinline preload="metadata" poster="static/videos/skills/kick.jpg">
-              <source src="static/videos/skills/kick.mp4" type="video/mp4">
-            </video>
-            <h3 class="title is-5">Kick</h3>
-          </article>
-          <article class="skill-demo-card">
-            <video controls muted loop playsinline preload="metadata" poster="static/videos/skills/wave.jpg">
-              <source src="static/videos/skills/wave.mp4" type="video/mp4">
-            </video>
-            <h3 class="title is-5">Right-Hand Wave</h3>
-          </article>
-          <article class="skill-demo-card">
-            <video controls muted loop playsinline preload="metadata" poster="static/videos/skills/horse-squat.jpg">
-              <source src="static/videos/skills/horse-squat.mp4" type="video/mp4">
-            </video>
-            <h3 class="title is-5">Horse Squat</h3>
-          </article>
-          <article class="skill-demo-card">
-            <video controls muted loop playsinline preload="metadata" poster="static/videos/skills/dance.jpg">
-              <source src="static/videos/skills/dance.mp4" type="video/mp4">
-            </video>
-            <h3 class="title is-5">Dance</h3>
-          </article>
-          <article class="skill-demo-card">
-            <video controls muted loop playsinline preload="metadata" poster="static/videos/skills/fighting-ready.jpg">
-              <source src="static/videos/skills/fighting-ready.mp4" type="video/mp4">
-            </video>
-            <h3 class="title is-5">Fighting Ready</h3>
-          </article>
-          <article class="skill-demo-card">
-            <video controls muted loop playsinline preload="metadata" poster="static/videos/skills/waltz.jpg">
-              <source src="static/videos/skills/waltz.mp4" type="video/mp4">
-            </video>
-            <h3 class="title is-5">Waltz</h3>
-          </article>
-          <article class="skill-demo-card">
-            <video controls muted loop playsinline preload="metadata" poster="static/videos/skills/crouch-down.jpg">
-              <source src="static/videos/skills/crouch-down.mp4" type="video/mp4">
-            </video>
-            <h3 class="title is-5">Crouch Down</h3>
-          </article>
-          <article class="skill-demo-card">
-            <video controls muted loop playsinline preload="metadata" poster="static/videos/skills/leaning-walk.jpg">
-              <source src="static/videos/skills/leaning-walk.mp4" type="video/mp4">
-            </video>
-            <h3 class="title is-5">Leaning Walk</h3>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section hero is-small is-light">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column is-full content">
-            <h2 class="title is-3">CHOREO Framework</h2>
-            <p><img src="overview_01.png" alt="CHOREO task planning, skill retrieval and composition, and continuous humanoid execution pipeline" class="blend-img-background center-image" width="7659" height="3011" loading="lazy"></p>
-            <p>
-              CHOREO separates offline registration from online composition. Source-specific motion outputs are converted into canonical trajectories, annotated, and validated before entering the SkillMotion library. At runtime, an LLM planner produces an ordered skill sequence; CHOREO resolves the assets, selects compatible trackers, constructs boundary transitions, and executes the composed reference through a shared interface.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section hero is-small">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column is-full content">
-            <h2 class="title is-3">SkillMotion and Adaptive Transitions</h2>
-            <p>
-              SkillMotion augments a canonical trajectory with semantic labels, contact states, execution constraints, boundary descriptors, embodiment metadata, source provenance, and validation evidence. This common representation decouples skill generation from execution and lets independently developed capabilities share the same runtime.
-            </p>
-            <p>
-              For consecutive skills, CHOREO first evaluates their aligned boundary states. Compatible motions continue directly; nearby boundaries are connected with cubic Hermite interpolation; larger gaps retrieve a bridge motion whose entry and exit are validated before execution.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section hero is-small is-light">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column is-full content">
-            <h2 class="title is-3">Results</h2>
-            <p>
-              CHOREO completes 124 of 130 fixed multi-action sequences. Its advantage grows with sequence length: it achieves 93.8% success on eight-action tasks, compared with 41.7% for the strongest baseline. Across 552 planned skill boundaries, CHOREO reaches 96.7% switch success while reducing the fall rate to 4.6%.
-            </p>
-            <div class="table-container">
-              <table class="table is-fullwidth is-striped is-hoverable results-table">
-                <thead>
-                  <tr><th>Method</th><th>2-Action SR</th><th>3-Action SR</th><th>5-Action SR</th><th>8-Action SR</th><th>Switch SR</th><th>Fall Rate</th><th>Δq (rad)</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Direct Switching</td><td>75.0%</td><td>61.5%</td><td>58.3%</td><td>14.6%</td><td>67.2%</td><td>54.6%</td><td>0.0449</td></tr>
-                  <tr><td>Fixed Hermite</td><td>85.0%</td><td>69.2%</td><td>44.4%</td><td>22.9%</td><td>68.8%</td><td>52.3%</td><td>0.0178</td></tr>
-                  <tr><td>Fixed Stand Bridge</td><td>70.0%</td><td>73.1%</td><td>63.9%</td><td>41.7%</td><td>72.6%</td><td>41.5%</td><td>0.0180</td></tr>
-                  <tr><td>Motion Matching</td><td>80.0%</td><td>73.1%</td><td>61.1%</td><td>31.2%</td><td>75.2%</td><td>44.6%</td><td>0.0171</td></tr>
-                  <tr class="choreo-row"><td><strong>CHOREO</strong></td><td><strong>100.0%</strong></td><td><strong>100.0%</strong></td><td><strong>91.7%</strong></td><td><strong>93.8%</strong></td><td><strong>96.7%</strong></td><td><strong>4.6%</strong></td><td><strong>0.0170</strong></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="BibTeX">
-      <div class="container is-max-desktop content">
-        <div class="bibtex-header">
-          <h2 class="title">BibTeX</h2>
-          <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-            <i class="fas fa-copy"></i><span class="copy-text">Copy</span>
-          </button>
-        </div>
-        <pre id="bibtex-code"><code>@misc{sun2026choreo,
-    author = {Sun, Ziyi and Chen, Jingwen and Wang, Yuxi and Xia, Xiuze and Cheng, Long and Zhang, Zhaoxiang and Dong, Junyu},
-    title  = {CHOREO: Every Humanoid Skill as a Trajectory},
-    year   = {2026},
-    eprint = {2609.22274},
-    archivePrefix = {arXiv},
-    primaryClass = {cs.RO}
-}</code></pre>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <div class="container">
-        <div class="columns is-centered">
-          <div class="column is-8">
-            <div class="content">
-              <p>
-                This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>, following the <a href="https://horwitz.ai/probex" target="_blank">ProbeX project page</a>, and adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.<br>
-                This website is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </footer>
-  </main>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="publication-header" id="top">
+ <div class="hero-stage">
+  <div class="hero-mosaic" aria-hidden="true">
+   <div class="hero-tile"><video muted loop playsinline disablepictureinpicture preload="none" poster="static/videos/real/axe-kick.jpg" aria-label="Physical Unitree G1 performing an axe kick"><source src="static/videos/real/axe-kick.mp4" type="video/mp4"></video><span class="hero-label">Axe kick</span></div>
+   <div class="hero-tile"><video muted loop playsinline disablepictureinpicture preload="none" poster="static/videos/real/waltz.jpg" aria-label="Physical Unitree G1 dancing a waltz"><source src="static/videos/real/waltz.mp4" type="video/mp4"></video><span class="hero-label">Waltz</span></div>
+   <div class="hero-tile"><video muted loop playsinline disablepictureinpicture preload="none" poster="static/videos/real/spread-both-arms.jpg" aria-label="Physical Unitree G1 raising and spreading both arms"><source src="static/videos/real/spread-both-arms.mp4" type="video/mp4"></video><span class="hero-label">Raise and spread both arms</span></div>
+   <div class="hero-tile"><video muted loop playsinline disablepictureinpicture preload="none" poster="static/videos/real/roundhouse-kick.jpg" aria-label="Physical Unitree G1 performing a roundhouse kick"><source src="static/videos/real/roundhouse-kick.mp4" type="video/mp4"></video><span class="hero-label">Roundhouse kick</span></div>
+  </div>
+  <div class="hero-copy">
+   <p class="eyebrow hero-badge">Humanoid skill composition · Unitree G1</p>
+   <h1><span class="project-name">CHOREO</span><span class="project-title">From Single Skill to<br class="desktop-break"> Continuous Humanoid Execution</span></h1>
+   <div class="hero-caption"><span>Zero-shot on a physical Unitree G1 · selected excerpts</span><button class="hero-toggle" type="button" data-playing="true" aria-label="Pause background videos" hidden><svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z"/></svg><svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 3.2v9.6c0 .5.5.8.9.5l7.2-4.8a.6.6 0 0 0 0-1L5.9 2.7c-.4-.3-.9 0-.9.5Z"/></svg><span>Pause</span></button></div>
+  </div>
+  <a class="hero-scroll" href="#paper-info" aria-label="Scroll to authors and links"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6 8 10.5 12.5 6"/></svg></a>
+ </div>
+ <div class="publication-meta" id="paper-info"><div class="container">
+  <h2 class="paper-title"><span>CHOREO:</span> From Single Skill to Continuous Humanoid Execution</h2>
+  <p class="publication-authors">
+   <span class="author-block"><a href="https://ziyisun85-ops.github.io/" target="_blank" rel="noopener">Ziyi Sun</a><sup>1,4,*</sup>,</span>
+   <span class="author-block"><a href="mailto:cjw6894@stu.ouc.edu.cn">Jingwen Chen</a><sup>1,*</sup>,</span>
+   <span class="author-block"><a href="mailto:yuxi.wang@ouc.edu.cn">Yuxi Wang</a><sup>1,†,‡</sup>,</span>
+   <span class="author-block"><a href="mailto:xiaxiuze@ouc.edu.cn">Xiuze Xia</a><sup>1,†</sup>,</span>
+   <span class="author-block"><a href="mailto:chenglong@ucas.ac.cn">Long Cheng</a><sup>2,3</sup>,</span>
+   <span class="author-block"><a href="mailto:zhaoxiang.zhang@ia.ac.cn">Zhaoxiang Zhang</a><sup>2,3</sup>,</span>
+   <span class="author-block"><a href="mailto:dongjunyu@ouc.edu.cn">Junyu Dong</a><sup>1</sup></span>
+  </p>
+  <ul class="affiliations" aria-label="Affiliations">
+   <li class="aff-ouc"><sup>1</sup><img src="static/logos/ouc.svg" alt="Ocean University of China" width="344" height="89" decoding="async"></li>
+   <li class="aff-ucas"><sup>2</sup><img src="static/logos/ucas.png" alt="University of Chinese Academy of Sciences" width="380" height="87" decoding="async"></li>
+   <li class="aff-casia"><sup>3</sup><img src="static/logos/casia.png" alt="Institute of Automation, Chinese Academy of Sciences" width="549" height="180" decoding="async"></li>
+   <li class="aff-roboparty"><sup>4</sup><img src="static/logos/roboparty.svg" alt="RoboParty Lab" width="1314" height="258" decoding="async"></li>
+  </ul>
+  <p class="eql-cntrb"><sup>*</sup>Equal contribution <span aria-hidden="true">·</span> <sup>†</sup>Corresponding authors <span aria-hidden="true">·</span> <sup>‡</sup>Project leader</p>
+  <div class="publication-links">
+   <a class="button primary" href="#video"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 3.2v9.6c0 .5.5.8.9.5l7.2-4.8a.6.6 0 0 0 0-1L5.9 2.7c-.4-.3-.9 0-.9.5Z"/></svg>Video</a>
+   <a class="button" href="paper.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V5Z"/><path d="M9.5 1.75V5h3.25M5.75 8.5h4.5M5.75 11h3"/></svg>Paper</a>
+   <a class="button" href="https://arxiv.org/abs/2609.22274" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.25c-1.6-1.2-3.6-1.5-5.75-1v9.5c2.15-.5 4.15-.2 5.75 1 1.6-1.2 3.6-1.5 5.75-1v-9.5c-2.15-.5-4.15-.2-5.75 1Zm0 0v9.5"/></svg>arXiv</a>
+   <span class="button is-soon" role="link" aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code<span class="soon-badge">Coming soon</span></span>
+  </div>
+  <p class="version-note">arXiv currently hosts an earlier version, titled <em>CHOREO: Every Humanoid Skill as a Trajectory</em>.</p>
+ </div></div>
+</header>
+<nav class="section-nav" aria-label="Page sections"><div class="container">
+ <a href="#video">Video</a><a href="#real-world">Real robot</a><a href="#method">Method</a><a href="#comparison">Comparison</a><a href="#skills">Skill library</a><a href="#results">Results</a><a href="#BibTeX">Citation</a>
+</div></nav>
+<main id="main-content">
+<section class="intro section"><div class="container">
+ <p class="lead">Thousands of skills. One continuous sequence.<br><span>CHOREO turns motion data, RL rollouts, and generated motions into trajectories that frozen trackers can execute together.</span></p>
+ <dl class="metrics">
+  <div><dt>95.8<span>%</span></dt><dd>Sequence success<br><small>2,000 simulation trials</small></dd></div>
+  <div><dt>3,102</dt><dd>SkillMotion assets<br><small>Three kinds of skill sources</small></dd></div>
+  <div><dt>42<span>%</span></dt><dd>Shorter transitions<br><small>vs. always standing</small></dd></div>
+  <div><dt>45<span>/45</span></dt><dd>Real-robot trials succeed<br><small>Nine selected instructions</small></dd></div>
+ </dl>
+ <figure class="paper-figure "><a href="static/figures/teaser.pdf" target="_blank" rel="noopener" aria-label="Open SkillMotion source adapters and a wave, horse squat, turn-right sequence as a full-resolution PDF"><img src="static/figures/teaser.png" alt="SkillMotion source adapters and a wave, horse squat, turn-right sequence" width="1877" height="384" loading="lazy"></a><figcaption>Different skill sources share one representation; an instruction becomes a continuous sequence of actions. <a href="static/figures/teaser.pdf" target="_blank" rel="noopener">Full-resolution figure</a></figcaption></figure>
+</div></section>
+<section class="section tint" id="video"><div class="container">
+ <div class="section-heading"><p class="eyebrow">See CHOREO in action</p><h2>From single skills to continuous execution</h2><p>The complete supplementary video: the problem, the method, simulation comparisons, and real-robot deployment.</p></div>
+ <video class="project-video" controls playsinline preload="none" poster="static/videos/supplement-poster.jpg" aria-label="CHOREO supplementary video, 4 minutes 5 seconds"><source src="video.mp4" type="video/mp4">Your browser does not support embedded video. <a href="video.mp4">Download the video</a>.</video>
+ <p class="media-note">4:05 · English narration and on-screen subtitles · <a href="video.mp4" download>Download video</a></p>
+</div></section>
+<section class="section" id="real-world"><div class="container">
+ <div class="section-heading"><p class="eyebrow">Simulation to the real world</p><h2>Zero-shot on a physical Unitree G1</h2><p>No retraining or retuning. Each transition begins from the robot’s measured state.</p></div>
+ <div class="callout"><strong>45 successful trials across nine five-action instructions.</strong><p>The paper evaluates six easy and three hard instructions, each repeated five times. These instructions were selected from simulation successes, so this measures zero-shot transfer on the selected set.</p></div>
+ <div class="media-grid real-grid"><article class="media-card"><video class="" controls muted loop playsinline preload="none" poster="static/videos/real/axe-kick.jpg" aria-label="Axe kick"><source src="static/videos/real/axe-kick.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/real/axe-kick.mp4">Download this video</a>.</video><div class="card-copy"><h3>Axe kick</h3><p>Instruction 057 · hard · excerpt</p></div></article><article class="media-card"><video class="" controls muted loop playsinline preload="none" poster="static/videos/real/roundhouse-kick.jpg" aria-label="Roundhouse kick"><source src="static/videos/real/roundhouse-kick.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/real/roundhouse-kick.mp4">Download this video</a>.</video><div class="card-copy"><h3>Roundhouse kick</h3><p>Instruction 008 · hard · excerpt</p></div></article><article class="media-card"><video class="" controls muted loop playsinline preload="none" poster="static/videos/real/waltz.jpg" aria-label="Waltz"><source src="static/videos/real/waltz.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/real/waltz.mp4">Download this video</a>.</video><div class="card-copy"><h3>Waltz</h3><p>Instruction 084 · easy · excerpt</p></div></article><article class="media-card"><video class="" controls muted loop playsinline preload="none" poster="static/videos/real/spread-both-arms.jpg" aria-label="Raise and spread both arms"><source src="static/videos/real/spread-both-arms.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/real/spread-both-arms.mp4">Download this video</a>.</video><div class="card-copy"><h3>Raise and spread both arms</h3><p>Instruction 035 · easy · excerpt</p></div></article><article class="media-card"><video class="" controls muted loop playsinline preload="none" poster="static/videos/real/raise-both-arms.jpg" aria-label="Raise both arms overhead"><source src="static/videos/real/raise-both-arms.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/real/raise-both-arms.mp4">Download this video</a>.</video><div class="card-copy"><h3>Raise both arms overhead</h3><p>Instruction 085 · easy · excerpt</p></div></article><article class="media-card"><video class="" controls muted loop playsinline preload="none" poster="static/videos/real/start-walking.jpg" aria-label="Start walking"><source src="static/videos/real/start-walking.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/real/start-walking.mp4">Download this video</a>.</video><div class="card-copy"><h3>Start walking</h3><p>Instruction 000 · easy · excerpt</p></div></article></div>
+ <p class="media-note">Selected motion excerpts from the available hardware recordings; each tile shows part of an instruction. Trial success counts are the aggregate results reported in the paper.</p>
+ <details class="figure-details"><summary>Explore the action sequences and inserted bridges</summary><figure class="paper-figure "><a href="static/figures/real.pdf" target="_blank" rel="noopener" aria-label="Open Real-robot action sequences, bridge transitions, and recorded frames as a full-resolution PDF"><img src="static/figures/real.png" alt="Real-robot action sequences, bridge transitions, and recorded frames" width="3001" height="3006" loading="lazy"></a><figcaption>Six of the nine tested instructions. Blue blocks denote requested actions; green blocks denote inserted bridges. Other boundaries use Hermite transitions. <a href="static/figures/real.pdf" target="_blank" rel="noopener">Full-resolution figure</a></figcaption></figure></details>
+</div></section>
+<section class="section tint" id="method"><div class="container">
+ <div class="section-heading"><p class="eyebrow">The idea</p><h2>Restore the conditions that make each skill work</h2></div>
+ <div class="abstract"><h3>Abstract</h3><p>Motion data, RL policies, and generative models give humanoids thousands of skills, and the best general trackers execute nearly all of them alone. Chained to follow a language instruction, the skills fail far more often: in simulation, even the best of eight trackers reaches only 84.9% sequence success, and their average is 48.9%. This is because validating a skill alone certifies it only for the tracker that ran it and the state it started from, whereas a sequence keeps one tracker and starts each skill wherever the last one ended. Prior work meets these two conditions mostly by training; CHOREO restores them without retraining by treating every skill as a trajectory that any tracker can run. It assigns each instruction the most precise of its best-validated frozen trackers, which ends each skill closer to the next one's start. It then builds each transition from the measured robot state, escalating to bridges and standing only when needed. On 400 instructions, CHOREO lifts sequence success to 95.8% and beats always standing between skills by 2.8 points with 42% shorter transitions. On a physical Unitree G1, all 45 zero-shot trials of nine five-action instructions succeed.</p></div>
+ <figure class="paper-figure "><a href="static/figures/overview.pdf" target="_blank" rel="noopener" aria-label="Open CHOREO pipeline: source adaptation, validation, tracker assignment, and state-aware composition as a full-resolution PDF"><img src="static/figures/overview.png" alt="CHOREO pipeline: source adaptation, validation, tracker assignment, and state-aware composition" width="1918" height="939" loading="lazy"></a><figcaption>Offline validation records which frozen trackers can execute each asset. Online, CHOREO assigns one tracker to the instruction and builds transitions from the measured state. The hardware success rate refers to the selected 45-trial set. <a href="static/figures/overview.pdf" target="_blank" rel="noopener">Full-resolution figure</a></figcaption></figure>
+ <div class="method-grid">
+  <article><p class="eyebrow">A shared representation</p><h3>Every skill is a trajectory</h3><p>SkillMotion packages 29-joint trajectories at 30 Hz with root states, entry and exit windows, foot contacts, semantics, and validation evidence. The library contains 2,950 motion-data assets, 76 recorded RL rollouts, and 76 generated motions.</p></article>
+  <article><p class="eyebrow">Evidence-guided assignment</p><h3>Choose the most precise eligible tracker</h3><p>Keep trackers validated for every asset in the instruction. Rank them by validation success, then break ties by tracking precision. One frozen tracker executes the whole instruction; neither trackers nor source policies are retrained.</p></article>
+  <article><p class="eyebrow">State-aware composition</p><h3>Start where the robot actually is</h3><p>Match the next asset’s entry to the measured state. Use a short Hermite transition when accepted, search for bridge motions otherwise, and stand as a fallback when neither is accepted.</p></article>
+ </div>
+</div></section>
+<section class="section" id="comparison"><div class="container">
+ <div class="section-heading"><p class="eyebrow">Same instruction. Same seed. Same tracker.</p><h2>Compare the transitions</h2><p>Stand still, perform a right roundhouse kick, change from running to walking, crouch down, then lower the raised hands.</p></div>
+ <div class="comparison-toolbar"><div class="playback-controls"><button class="button primary" id="play-comparison" type="button">Play together</button><button class="button" id="pause-comparison" type="button">Pause</button><button class="button" id="restart-comparison" type="button">Restart</button></div><p>Simulation · 2× speed</p></div>
+ <p class="playback-status" id="comparison-status" role="status" aria-live="polite">Play all four recordings from the beginning.</p>
+ <div class="media-grid comparison-grid" id="comparison-videos"><article class="media-card "><video class="" controls muted  playsinline preload="none" poster="static/videos/comparison/direct.jpg" aria-label="Direct Concatenation"><source src="static/videos/comparison/direct.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/comparison/direct.mp4">Download this video</a>.</video><div class="card-copy"><h3>Direct Concatenation</h3><p>Falls in this example</p></div></article><article class="media-card "><video class="" controls muted  playsinline preload="none" poster="static/videos/comparison/hermite.jpg" aria-label="Fixed Hermite"><source src="static/videos/comparison/hermite.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/comparison/hermite.mp4">Download this video</a>.</video><div class="card-copy"><h3>Fixed Hermite</h3><p>Falls in this example</p></div></article><article class="media-card "><video class="" controls muted  playsinline preload="none" poster="static/videos/comparison/stand.jpg" aria-label="Fixed Stand Bridge"><source src="static/videos/comparison/stand.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/comparison/stand.mp4">Download this video</a>.</video><div class="card-copy"><h3>Fixed Stand Bridge</h3><p>Completes in 45.6 s</p></div></article><article class="media-card featured"><video class="" controls muted  playsinline preload="none" poster="static/videos/comparison/choreo.jpg" aria-label="CHOREO"><source src="static/videos/comparison/choreo.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/comparison/choreo.mp4">Download this video</a>.</video><div class="card-copy"><h3>CHOREO</h3><p>Completes in 32.0 s</p></div></article></div>
+ <p class="media-note">A qualitative example from instruction 072, seed 23, with HoloMotion. Completion times refer to simulated execution time; the videos are rendered at 2× speed. Aggregate comparisons appear below.</p>
+</div></section>
+<section class="section tint" id="skills"><div class="container">
+ <div class="section-heading"><p class="eyebrow">One library, heterogeneous sources</p><h2>Individual SkillMotion assets</h2><p>Validated single-skill executions on Unitree G1 in simulation. Filter by source to see how different capabilities enter the same library.</p></div>
+ <div class="filter-controls" role="group" aria-label="Filter skills by source"><button type="button" data-filter="all" aria-pressed="true">All skills</button><button type="button" data-filter="motion" aria-pressed="false">Motion data</button><button type="button" data-filter="rl" aria-pressed="false">RL rollouts</button><button type="button" data-filter="gen" aria-pressed="false">Generated motions</button></div>
+ <p class="skill-count" id="skill-count" role="status">12 skills</p>
+ <div class="media-grid skill-grid"><article class="media-card skill-card" data-source="motion"><video class="" controls muted loop playsinline preload="none" poster="static/videos/library/skill-01.jpg" aria-label="Axe kick"><source src="static/videos/library/skill-01.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/library/skill-01.mp4">Download this video</a>.</video><div class="card-copy"><span class="source-label source-motion">Motion data</span><h3>Axe kick</h3><p>Tracker: HoloMotion</p></div></article><article class="media-card skill-card" data-source="motion"><video class="" controls muted loop playsinline preload="none" poster="static/videos/library/skill-02.jpg" aria-label="Roundhouse kick"><source src="static/videos/library/skill-02.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/library/skill-02.mp4">Download this video</a>.</video><div class="card-copy"><span class="source-label source-motion">Motion data</span><h3>Roundhouse kick</h3><p>Tracker: SONIC</p></div></article><article class="media-card skill-card" data-source="motion"><video class="" controls muted loop playsinline preload="none" poster="static/videos/library/skill-03.jpg" aria-label="Jump"><source src="static/videos/library/skill-03.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/library/skill-03.mp4">Download this video</a>.</video><div class="card-copy"><span class="source-label source-motion">Motion data</span><h3>Jump</h3><p>Tracker: MimicLite</p></div></article><article class="media-card skill-card" data-source="motion"><video class="" controls muted loop playsinline preload="none" poster="static/videos/library/skill-04.jpg" aria-label="Waltz"><source src="static/videos/library/skill-04.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/library/skill-04.mp4">Download this video</a>.</video><div class="card-copy"><span class="source-label source-motion">Motion data</span><h3>Waltz</h3><p>Tracker: MimicLite</p></div></article><article class="media-card skill-card" data-source="motion"><video class="" controls muted loop playsinline preload="none" poster="static/videos/library/skill-05.jpg" aria-label="Crouch down"><source src="static/videos/library/skill-05.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/library/skill-05.mp4">Download this video</a>.</video><div class="card-copy"><span class="source-label source-motion">Motion data</span><h3>Crouch down</h3><p>Tracker: SONIC</p></div></article><article class="media-card skill-card" data-source="motion"><video class="" controls muted loop playsinline preload="none" poster="static/videos/library/skill-06.jpg" aria-label="Pick-up motion"><source src="static/videos/library/skill-06.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/library/skill-06.mp4">Download this video</a>.</video><div class="card-copy"><span class="source-label source-motion">Motion data</span><h3>Pick-up motion</h3><p>Tracker: Humanoid-GPT</p></div></article><article class="media-card skill-card" data-source="motion"><video class="" controls muted loop playsinline preload="none" poster="static/videos/library/skill-07.jpg" aria-label="Throwing motion"><source src="static/videos/library/skill-07.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/library/skill-07.mp4">Download this video</a>.</video><div class="card-copy"><span class="source-label source-motion">Motion data</span><h3>Throwing motion</h3><p>Tracker: HoloMotion</p></div></article><article class="media-card skill-card" data-source="motion"><video class="" controls muted loop playsinline preload="none" poster="static/videos/library/skill-08.jpg" aria-label="Arm swing"><source src="static/videos/library/skill-08.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/library/skill-08.mp4">Download this video</a>.</video><div class="card-copy"><span class="source-label source-motion">Motion data</span><h3>Arm swing</h3><p>Tracker: HoloMotion</p></div></article><article class="media-card skill-card" data-source="rl"><video class="" controls muted loop playsinline preload="none" poster="static/videos/library/skill-09.jpg" aria-label="Horse squat"><source src="static/videos/library/skill-09.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/library/skill-09.mp4">Download this video</a>.</video><div class="card-copy"><span class="source-label source-rl">RL rollout</span><h3>Horse squat</h3><p>Tracker: HoloMotion</p></div></article><article class="media-card skill-card" data-source="rl"><video class="" controls muted loop playsinline preload="none" poster="static/videos/library/skill-10.jpg" aria-label="Walk forward"><source src="static/videos/library/skill-10.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/library/skill-10.mp4">Download this video</a>.</video><div class="card-copy"><span class="source-label source-rl">RL rollout</span><h3>Walk forward</h3><p>Tracker: MimicLite</p></div></article><article class="media-card skill-card" data-source="gen"><video class="" controls muted loop playsinline preload="none" poster="static/videos/library/skill-11.jpg" aria-label="Right-hand wave"><source src="static/videos/library/skill-11.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/library/skill-11.mp4">Download this video</a>.</video><div class="card-copy"><span class="source-label source-gen">Generated motion</span><h3>Right-hand wave</h3><p>Tracker: HoloMotion</p></div></article><article class="media-card skill-card" data-source="motion"><video class="" controls muted loop playsinline preload="none" poster="static/videos/library/skill-12.jpg" aria-label="Spinning back kick"><source src="static/videos/library/skill-12.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/library/skill-12.mp4">Download this video</a>.</video><div class="card-copy"><span class="source-label source-motion">Motion data</span><h3>Spinning back kick</h3><p>Tracker: HoloMotion</p></div></article></div>
+</div></section>
+<section class="section" id="results"><div class="container">
+ <div class="section-heading"><p class="eyebrow">Experimental results</p><h2>More reliable sequences, without retraining</h2><p>400 instructions spanning 2, 3, 5, and 8 actions. Five paired seeds per instruction give 500 trials per length and 2,000 trials per method.</p></div>
+ <div class="result-block"><h3>Evidence-guided tracker assignment</h3><p>CHOREO achieves <strong>95.80% sequence success</strong>, compared with 84.85% for the strongest fixed tracker, HoloMotion. Breaking validation-success ties by precision adds 7.63 percentage points over success-only selection.</p>
+ <div class="table-container" tabindex="0" role="region" aria-label="Sequence success rate (%) by instruction length. Higher success and lower MPJPE are better. All rows use CHOREO’s composition."><table class="results-table" id="assignment-results"><caption>Sequence success rate (%) by instruction length. Higher success and lower MPJPE are better. All rows use CHOREO’s composition.</caption><thead><tr><th scope="col">Tracker / assignment</th><th scope="col">2 actions</th><th scope="col">3 actions</th><th scope="col">5 actions</th><th scope="col">8 actions</th><th scope="col">All</th><th scope="col">MPJPE (m)</th></tr></thead><tbody><tr><th scope="row">SONIC</th><td>91.60</td><td>90.60</td><td>82.20</td><td>69.40</td><td>83.45</td><td>0.0278</td></tr><tr><th scope="row">MimicLite</th><td>77.00</td><td>67.20</td><td>44.40</td><td>24.20</td><td>53.20</td><td>0.0459</td></tr><tr><th scope="row">TWIST2</th><td>44.00</td><td>29.00</td><td>5.40</td><td>1.00</td><td>19.85</td><td>0.1265</td></tr><tr><th scope="row">OpenTrack</th><td>8.60</td><td>12.60</td><td>4.20</td><td>0.00</td><td>6.35</td><td>0.2351</td></tr><tr><th scope="row">FRoM-W1</th><td>65.60</td><td>68.40</td><td>46.40</td><td>28.60</td><td>52.25</td><td>0.1552</td></tr><tr><th scope="row">HoloMotion</th><td>89.20</td><td>87.00</td><td>82.00</td><td>81.20</td><td>84.85</td><td>0.0489</td></tr><tr><th scope="row">ProtoMotions GTP</th><td>59.40</td><td>50.00</td><td>28.40</td><td>10.00</td><td>36.95</td><td>0.0574</td></tr><tr><th scope="row">Humanoid-GPT</th><td>70.20</td><td>74.80</td><td>49.60</td><td>23.80</td><td>54.60</td><td>0.0326</td></tr><tr><th scope="row">Random eligible</th><td>85.69</td><td>83.21</td><td>72.67</td><td>71.46</td><td>78.26</td><td>0.0619</td></tr><tr><th scope="row">Validation success</th><td>93.60</td><td>92.49</td><td>85.49</td><td>81.07</td><td>88.17</td><td>0.0496</td></tr><tr class="choreo-row"><th scope="row">CHOREO</th><td>100.00</td><td>97.80</td><td>96.40</td><td>89.00</td><td>95.80</td><td>0.0280</td></tr></tbody></table></div>
+ </div>
+ <div class="result-block"><h3>State-aware motion composition</h3><p>With the tracker assignment held fixed, CHOREO has the highest sequence success and lowest fall rate. Its mean transitions last <strong>3.24 s vs. 5.54 s</strong> for Fixed Stand Bridge: 42% shorter, with a 2.75-point gain in sequence success.</p>
+ <div class="table-container" tabindex="0" role="region" aria-label="Sequence success rate (%) and fall rate across the same paired trials. Higher success and lower fall rate are better."><table class="results-table" id="composition-results"><caption>Sequence success rate (%) and fall rate across the same paired trials. Higher success and lower fall rate are better.</caption><thead><tr><th scope="col">Method</th><th scope="col">2 actions</th><th scope="col">3 actions</th><th scope="col">5 actions</th><th scope="col">8 actions</th><th scope="col">All</th><th scope="col">Fall rate (%)</th></tr></thead><tbody><tr><th scope="row">Direct Concatenation</th><td>88.40</td><td>87.20</td><td>83.60</td><td>73.00</td><td>83.05</td><td>15.30</td></tr><tr><th scope="row">Fixed Hermite</th><td>90.60</td><td>89.40</td><td>88.80</td><td>78.00</td><td>86.70</td><td>12.55</td></tr><tr><th scope="row">Fixed Stand Bridge</th><td>94.60</td><td>97.00</td><td>96.00</td><td>84.60</td><td>93.05</td><td>6.20</td></tr><tr><th scope="row">Motion Matching</th><td>92.20</td><td>86.40</td><td>88.60</td><td>81.20</td><td>87.10</td><td>12.45</td></tr><tr class="choreo-row"><th scope="row">CHOREO</th><td>100.00</td><td>97.80</td><td>96.40</td><td>89.00</td><td>95.80</td><td>3.95</td></tr></tbody></table></div>
+ <details class="table-details"><summary>Tracking accuracy and transition measurements</summary>
+ <div class="table-container" tabindex="0" role="region" aria-label="Executed motion measurements. Transition success rate (TSR) divides by attempted boundaries; it does not measure full-sequence completion."><table class="results-table" id="execution-metrics"><caption>Executed motion measurements. Transition success rate (TSR) divides by attempted boundaries; it does not measure full-sequence completion.</caption><thead><tr><th scope="col">Method</th><th scope="col">TSR (%)</th><th scope="col">Seq. MPJPE (m)</th><th scope="col">Trans. MPJPE (m)</th><th scope="col">Angle jump (rad)</th><th scope="col">Velocity jump (rad/s)</th></tr></thead><tbody><tr><th scope="row">Direct Concatenation</th><td>99.48</td><td>0.0406</td><td>0.0536</td><td>0.0430</td><td>2.683</td></tr><tr><th scope="row">Fixed Hermite</th><td>98.86</td><td>0.0346</td><td>0.0322</td><td>0.0183</td><td>1.106</td></tr><tr><th scope="row">Fixed Stand Bridge</th><td>98.95</td><td>0.0279</td><td>0.0245</td><td>0.0164</td><td>0.969</td></tr><tr><th scope="row">Motion Matching</th><td>97.00</td><td>0.0313</td><td>0.0315</td><td>0.0160</td><td>0.941</td></tr><tr class="choreo-row"><th scope="row">CHOREO</th><td>99.07</td><td>0.0280</td><td>0.0251</td><td>0.0160</td><td>0.938</td></tr></tbody></table></div>
+ <div class="table-container" tabindex="0" role="region" aria-label="Reference transitions before tracking. Share is the fraction of successful-trial time spent in transitions."><table class="results-table" id="reference-results"><caption>Reference transitions before tracking. Share is the fraction of successful-trial time spent in transitions.</caption><thead><tr><th scope="col">Method</th><th scope="col">Angle jump (rad)</th><th scope="col">Velocity jump (rad/s)</th><th scope="col">Time (s)</th><th scope="col">Share (%)</th></tr></thead><tbody><tr><th scope="row">Direct Concatenation</th><td>0.3358</td><td>0.438</td><td>0.00</td><td>0.0</td></tr><tr><th scope="row">Fixed Hermite</th><td>0.0421</td><td>0.314</td><td>0.78</td><td>8.7</td></tr><tr><th scope="row">Fixed Stand Bridge</th><td>0.0325</td><td>0.212</td><td>5.54</td><td>39.0</td></tr><tr><th scope="row">Motion Matching</th><td>0.0378</td><td>0.237</td><td>5.20</td><td>40.2</td></tr><tr class="choreo-row"><th scope="row">CHOREO</th><td>0.0342</td><td>0.216</td><td>3.24</td><td>29.0</td></tr></tbody></table></div>
+ </details></div>
+ <div class="research-grid">
+  <article><h3>What makes composition work?</h3><figure class="paper-figure "><a href="static/figures/ablation.pdf" target="_blank" rel="noopener" aria-label="Open Ablation results overall and by instruction length as a full-resolution PDF"><img src="static/figures/ablation.png" alt="Ablation results overall and by instruction length" width="472" height="228" loading="lazy"></a><figcaption>Removing the measured state lowers success by 5.35 points; removing the standing fallback costs 5.70 points. Hollow marks indicate non-significant differences. <a href="static/figures/ablation.pdf" target="_blank" rel="noopener">Full-resolution figure</a></figcaption></figure><p>All variants keep the same tracker assignment, assets, and seeds. The adaptive decision has the smallest effect: −0.60 points.</p></article>
+  <article><h3>Robustness to disturbances</h3><figure class="paper-figure "><a href="static/figures/robustness.pdf" target="_blank" rel="noopener" aria-label="Open Success under horizontal root velocity impulses from zero to 0.9 meters per second as a full-resolution PDF"><img src="static/figures/robustness.png" alt="Success under horizontal root velocity impulses from zero to 0.9 meters per second" width="472" height="233" loading="lazy"></a><figcaption>CHOREO reaches 94.50%, 90.75%, and 83.30% success under impulses of 0.3, 0.6, and 0.9 m/s. <a href="static/figures/robustness.pdf" target="_blank" rel="noopener">Full-resolution figure</a></figcaption></figure><p>CHOREO stays above Fixed Hermite at every tested magnitude. Under larger impulses, Fixed Stand Bridge and the variant without measured-state transitions catch up.</p></article>
+ </div>
+ <div class="cross-source"><div><h3>Composition across skill sources</h3><p>All <strong>766 boundaries</strong> connecting a motion-data asset with an RL rollout or generated motion succeed, across 149 distinct action pairs. All 544 executed segments of the seven actions using those assets succeed as well.</p><p class="media-note">The matrix reports attempted boundaries in CHOREO’s 2,000 composition trials. Empty cells mean that the benchmark contains no boundary for that source pair.</p></div><figure class="paper-figure "><a href="static/figures/cross_source.pdf" target="_blank" rel="noopener" aria-label="Open Attempted boundaries and success rates between motion data, RL rollouts, and generated motions as a full-resolution PDF"><img src="static/figures/cross_source.png" alt="Attempted boundaries and success rates between motion data, RL rollouts, and generated motions" width="472" height="204" loading="lazy"></a><figcaption>Cross-source boundary counts and success rates. <a href="static/figures/cross_source.pdf" target="_blank" rel="noopener">Full-resolution figure</a></figcaption></figure></div>
+ <p class="results-source">Values transcribed from the current manuscript’s tracker-assignment and composition tables. <a href="static/data/results.json" download>Download tabulated results (JSON)</a></p>
+</div></section>
+<section class="section tint" id="BibTeX"><div class="container">
+ <div class="bibtex-header"><div><p class="eyebrow">Reference</p><h2>Citation</h2></div><button class="button" id="copy-bibtex" type="button">Copy BibTeX</button></div>
+ <p class="media-note">Citation for the arXiv preprint, listed under its earlier title.</p>
+ <pre><code id="bibtex-code">@misc{sun2026choreo,
+  author = {Sun, Ziyi and Chen, Jingwen and Wang, Yuxi and Xia, Xiuze
+            and Cheng, Long and Zhang, Zhaoxiang and Dong, Junyu},
+  title = {CHOREO: Every Humanoid Skill as a Trajectory},
+  year = {2026},
+  eprint = {2609.22274},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO}
+}</code></pre><p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+</div></section>
+</main>
+<footer><div class="container"><p>CHOREO · Ocean University of China</p><p>Based on the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>, <a href="https://horwitz.ai/probex" target="_blank" rel="noopener">ProbeX</a>, and <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a>. Website licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p></div></footer>
+<a class="scroll-to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></a>
 </body>
 </html>

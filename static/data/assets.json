@@ -1,0 +1,153 @@
+[
+  {
+    "file": "static/figures/teaser.png",
+    "source": "latex/Figures/teaser.pdf",
+    "width": 2800,
+    "height": 573
+  },
+  {
+    "file": "static/figures/overview.png",
+    "source": "latex/Figures/overview.pdf",
+    "width": 2800,
+    "height": 1372
+  },
+  {
+    "file": "static/figures/real.png",
+    "source": "latex/Figures/real.pdf",
+    "width": 2400,
+    "height": 2405
+  },
+  {
+    "file": "static/figures/ablation.png",
+    "source": "latex/Figures/ablation.pdf",
+    "width": 1800,
+    "height": 868
+  },
+  {
+    "file": "static/figures/robustness.png",
+    "source": "latex/Figures/robustness.pdf",
+    "width": 1800,
+    "height": 890
+  },
+  {
+    "file": "static/figures/cross_source.png",
+    "source": "latex/Figures/cross_source.pdf",
+    "width": 1400,
+    "height": 607
+  },
+  {
+    "file": "static/videos/real/axe-kick.mp4",
+    "source": "video/supp_video/assets/real/REAL-G5.mp4",
+    "kind": "excerpt"
+  },
+  {
+    "file": "static/videos/real/roundhouse-kick.mp4",
+    "source": "video/supp_video/assets/real/REAL-G2.mp4",
+    "kind": "excerpt",
+    "caption": "Roundhouse kick",
+    "instruction_id": "sequence_5_008_v0",
+    "action": "roundhouse_left",
+    "caption_verification": "Checked against sampled video frames and manuscript action sequence; overrides the informal source-manifest note."
+  },
+  {
+    "file": "static/videos/real/waltz.mp4",
+    "source": "video/supp_video/assets/real/REAL-G8.mp4",
+    "kind": "excerpt"
+  },
+  {
+    "file": "static/videos/real/spread-both-arms.mp4",
+    "source": "video/supp_video/assets/real/REAL-G4.mp4",
+    "kind": "excerpt",
+    "caption": "Raise and spread both arms",
+    "instruction_id": "sequence_5_035_v0",
+    "action": "raise_and_spread_both_arms",
+    "caption_verification": "Checked against sampled video frames and manuscript action sequence; overrides the informal source-manifest note."
+  },
+  {
+    "file": "static/videos/real/raise-both-arms.mp4",
+    "source": "video/supp_video/assets/real/REAL-G9.mp4",
+    "kind": "excerpt",
+    "caption": "Raise both arms overhead",
+    "instruction_id": "sequence_5_085_v0",
+    "action": "lift_box",
+    "caption_verification": "Checked against sampled video frames and manuscript action sequence; overrides the informal source-manifest note."
+  },
+  {
+    "file": "static/videos/real/start-walking.mp4",
+    "source": "video/supp_video/assets/real/REAL-G1.mp4",
+    "kind": "excerpt"
+  },
+  {
+    "file": "static/videos/comparison/direct.mp4",
+    "source": "video/supp_video/assets/sim/sim06_race_direct.mp4",
+    "playback": "2x baked into source"
+  },
+  {
+    "file": "static/videos/comparison/hermite.mp4",
+    "source": "video/supp_video/assets/sim/sim06_race_hermite.mp4",
+    "playback": "2x baked into source"
+  },
+  {
+    "file": "static/videos/comparison/stand.mp4",
+    "source": "video/supp_video/assets/sim/sim06_race_stand.mp4",
+    "playback": "2x baked into source"
+  },
+  {
+    "file": "static/videos/comparison/choreo.mp4",
+    "source": "video/supp_video/assets/sim/sim06_race_choreo.mp4",
+    "playback": "2x baked into source"
+  },
+  {
+    "file": "static/videos/library/skill-01.mp4",
+    "source": "video/supp_video/assets/sim/sim01_wall_01.mp4"
+  },
+  {
+    "file": "static/videos/library/skill-02.mp4",
+    "source": "video/supp_video/assets/sim/sim01_wall_02.mp4"
+  },
+  {
+    "file": "static/videos/library/skill-03.mp4",
+    "source": "video/supp_video/assets/sim/sim01_wall_03.mp4"
+  },
+  {
+    "file": "static/videos/library/skill-04.mp4",
+    "source": "video/supp_video/assets/sim/sim01_wall_04.mp4"
+  },
+  {
+    "file": "static/videos/library/skill-05.mp4",
+    "source": "video/supp_video/assets/sim/sim01_wall_05.mp4"
+  },
+  {
+    "file": "static/videos/library/skill-06.mp4",
+    "source": "video/supp_video/assets/sim/sim01_wall_06.mp4"
+  },
+  {
+    "file": "static/videos/library/skill-07.mp4",
+    "source": "video/supp_video/assets/sim/sim01_wall_07.mp4"
+  },
+  {
+    "file": "static/videos/library/skill-08.mp4",
+    "source": "video/supp_video/assets/sim/sim01_wall_08.mp4"
+  },
+  {
+    "file": "static/videos/library/skill-09.mp4",
+    "source": "video/supp_video/assets/sim/sim01_wall_09.mp4"
+  },
+  {
+    "file": "static/videos/library/skill-10.mp4",
+    "source": "video/supp_video/assets/sim/sim01_wall_10.mp4"
+  },
+  {
+    "file": "static/videos/library/skill-11.mp4",
+    "source": "video/supp_video/assets/sim/sim01_wall_11.mp4"
+  },
+  {
+    "file": "static/videos/library/skill-12.mp4",
+    "source": "video/supp_video/assets/sim/sim01_wall_12.mp4"
+  },
+  {
+    "file": "video.mp4",
+    "source": "video/supp_video/supplyment.mp4",
+    "duration_seconds": 245
+  }
+]
