@@ -12,6 +12,7 @@ class Page(HTMLParser):
         super().__init__()
         self.paths, self.anchors, self.ids = set(), set(), set()
         self.videos = 0
+        self.project_embeds, self.youtube_links = [], []
         self.tables = {}
         self.table = self.row = self.cell = None
 
@@ -33,6 +34,12 @@ class Page(HTMLParser):
             self.videos += 1
             assert attrs.get("poster") and attrs.get("aria-label")
             assert attrs.get("preload") == "none", "Avoid eager video downloads"
+        if tag == "iframe" and attrs.get("class") == "project-video":
+            assert attrs.get("title") and attrs.get("loading") == "lazy"
+            assert "allowfullscreen" in attrs
+            self.project_embeds.append(attrs.get("src"))
+        if tag == "a" and urlparse(attrs.get("href", "")).netloc == "youtu.be":
+            self.youtube_links.append(attrs.get("href"))
         if tag == "table":
             self.table = attrs["id"]
             self.tables[self.table] = []
@@ -63,7 +70,9 @@ assert "CHOREO: From Single Skill to Continuous Humanoid Execution" in html
 assert not page.anchors - page.ids, f"Missing anchors: {page.anchors - page.ids}"
 missing = [path for path in page.paths if not (ROOT / path).is_file()]
 assert not missing, f"Missing assets: {missing}"
-assert page.videos == 27, f"Unexpected video count: {page.videos}"  # 23 + 4 hero background clips
+assert page.videos == 26, f"Unexpected video count: {page.videos}"
+assert page.project_embeds == ["https://www.youtube.com/embed/zYZVSaoffI4"]
+assert page.youtube_links == ["https://youtu.be/zYZVSaoffI4"]
 
 results = json.loads((ROOT / "static/data/results.json").read_text())
 for table_id, source, columns in (
